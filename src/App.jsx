@@ -1,5 +1,6 @@
-import { Home } from "./pages/Home"
 import { Header } from "./components/layout/Header"
+import { Home } from "./pages/Home"
+import { About } from "./pages/About"
 
 function App() {
 
@@ -7,6 +8,7 @@ function App() {
     <div>
       <Header />
       <Home />
+      <About />
     </div>
   )
 }
