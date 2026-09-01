@@ -1,6 +1,7 @@
 import { Header } from "./components/layout/Header"
 import { Home } from "./pages/Home"
 import { About } from "./pages/About"
+import { Experience } from "./pages/Experience"
 
 function App() {
 
@@ -9,6 +10,7 @@ function App() {
       <Header />
       <Home />
       <About />
+      <Experience />
     </div>
   )
 }

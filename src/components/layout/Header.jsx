@@ -9,7 +9,7 @@ export function Header() {
                     <a href="#skills" className="hover:text-accent">Skills</a>
                     <a href="#contato" className="hover:text-accent">Contato</a>
                 </nav>  
-                <a href="/" className="text-accent border border-accent-border rounded-md bg-accent-bg py-1 px-4 text-sm font-medium hover:scale-105">CONTATO</a> 
+                <a href="/" className="text-xs text-accent border border-accent-border rounded-sm bg-accent-bg py-1.5 px-4.5 font-medium hover:scale-105">CONTATO</a> 
         </header>
     )
 }
