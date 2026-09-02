@@ -2,7 +2,7 @@ import ExperiencesButtons from "../../components/ui/ExperiencesButtons"
 import ExperiencesInfo  from "../../components/ui/ExperiencesInfo"
 import { useState } from "react"
 
-export function Experience() {
+export default function Experience() {
 
     const [experienciaAtiva, setExperienciaAtiva] = useState("ajeitai")
     
@@ -10,7 +10,7 @@ export function Experience() {
         {
             id: "ajeitai",
             empresa: "Ajeitaí",
-            titulo: "Cofundador",
+            cargo: "Cofundador",
             nome: "Ajeitaí · Startup incubada",
             status: "Experiência acadêmica",
             textos: [
@@ -23,7 +23,7 @@ export function Experience() {
         {
             id: "portas-abertas",
             empresa: "Portas Abertas",
-            titulo: "Desenvolvedor Web",
+            cargo: "Desenvolvedor Web",
             nome: "Portas Abertas · Projeto de Extensão",
             status: "Experiência acadêmica",
             textos : [
@@ -35,7 +35,7 @@ export function Experience() {
         {
             id: "cnt-solucoes",
             empresa: "CNT Soluções",
-            titulo: "Assistente de Logística",
+            cargo: "Assistente de Logística",
             nome: "CNT Soluções · Empresa",
             status: "Experiência anterior",
             textos: [
@@ -50,27 +50,29 @@ export function Experience() {
     })
 
     return (
-        <div className=" border-y border-grid-line py-30">
+        <div id="experiência" className=" border-y border-grid-line py-30 scroll-mt-20 ">
             <div className="flex pl-96 gap-30">
                 <h2 className="text-accent font-secondary font-bold text-sm">02 - EXPERIÊNCIAS</h2>
-                <div className="flex flex-col gap-5">
-                    <h3 className="font-primary text-5xl font-black text-text">Trajetória<br /><strong className="text-accent font-black italic">profissional.</strong></h3>
-                    <div className="flex gap-3.5"> 
-                        {trajetorias.map((trajetoria) => (
+                <div className="flex flex-col">
+                    <h3 className="font-primary text-6xl font-black text-text">Trajetória<br /><strong className="text-accent font-black italic">profissional.</strong></h3>
+                    <div className="flex gap-1"> 
+                        {trajetorias.map((trajetoria, index) => (
                             <ExperiencesButtons
                                 key={trajetoria.id}
-                                titulo={trajetoria.empresa}
+                                empresa={trajetoria.empresa}
                                 onClick={() => setExperienciaAtiva(trajetoria.id)}
                                 ativo={experienciaAtiva === trajetoria.id}
+                                indice ={index}
+                                trajetorias = {trajetorias}
                             />
                         ))}
                     </div>
                         
-                    <div>
+                    <div className="transition-discrete">
                         <ExperiencesInfo
                             key={experienciaSelecionada.nome}
-                            titulo={experienciaSelecionada.titulo}
                             nome={experienciaSelecionada.nome}
+                            cargo={experienciaSelecionada.cargo}
                             status={experienciaSelecionada.status}
                             textos={experienciaSelecionada.textos}
                         />
@@ -80,16 +82,3 @@ export function Experience() {
         </div>
     )
 }
-
-/*
-    const filtros = [
-        •
-        "Todos",
-        "Back-end",
-        "Full-stack",
-        "Ferramentas",
-        "Produto",
-        "Acadêmico",
-        "Front-end"
-    ]
-*/
