@@ -1,11 +1,12 @@
-import githubIcon from "../../assets/githubIcon.svg";
-import linkedinIcon from "../../assets/linkedin-svgrepo-com.svg";
-import emailIcon from "../../assets/email-svgrepo-com.svg";
 import GridBackground from "../../components/ui/GridBackground"
+import github from "../../assets/github.svg";
+import linkedin from "../../assets/linkedin.svg";
+import mail from "../../assets/mail.svg";
+import map from "../../assets/map-pin.svg"
 
-export function Home() {
+export default function Home() {
     return (
-        <div className="pl-96 py-20 relative min-h-screen overflow-hidden">
+        <div id="home" className="pl-96 py-20 relative min-h-screen overflow-hidden scroll-mt-20">
             <GridBackground />
             <div className="relative z-10 pl-96 pt-9"></div>
 
@@ -36,18 +37,20 @@ export function Home() {
             </div>
 
             <div className="flex items-center gap-3 mb-7">
-                <a href="">
-                    <img className="w-8" src={githubIcon} alt="" />
+                <a href="https://github.com/ricardoLima01">
+                    <img className="w-7" src={github} alt="icone-github" />
                 </a>
-                <a href="">
-                    <img className="w-10" src={linkedinIcon} alt="" />
+                <a href="https://www.linkedin.com/in/ricardo-lima-5720a4336/">
+                    <img className="w-9" src={linkedin} alt="icone-linkedin" />
                 </a>
-                <a href="">
-                    <img className="w-10" src={emailIcon} alt="" />
+                <a href="mailto:ricardolima.silva09@gmail.com">
+                    <img className="w-9" src={mail} alt="icone-email" />
                 </a>
             </div>
-
-            <p className="text-text-subtle text-xs">Itapevi, São Paulo — Brasil</p>
+            <div className="flex gap-1 items-center">
+                <img className="w-5" src={map} alt="icone-localização" />
+                <p className="text-accent text-xs">Itapevi, São Paulo — Brasil</p>
+            </div>
         </div>
 
     )

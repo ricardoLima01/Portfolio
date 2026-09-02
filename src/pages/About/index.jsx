@@ -1,8 +1,8 @@
 import InforBar  from "../../components/ui/InfoBar"
 
-export function About() {
+export default function About() {
     return (
-        <div className=" border-y border-grid-line py-30">
+        <div id="sobre" className="border-y border-grid-line py-30 scroll-mt-20">
             <div className="flex pl-96 gap-30">
                 <h2 className="text-accent font-secondary font-bold text-sm">01 - SOBRE</h2>
                 <div className="flex flex-col gap-12">
