@@ -1,11 +1,7 @@
-export default function ExperiencesButtons({ empresa, onClick, ativo, indice }) {
+export default function ExperiencesButtons({ empresa, onClick, ativo }) {
     return (
-        <button
-            onClick={onClick}
-            className={`mt-15 mb-8 text-xs font-bold px-25 py-3 transition-colors duration-150 hover:border-accent
-                ${ativo ? "text-text bg-accent border-accent" : "text-text-subtle border-grid-line"}
-                ${indice === 0 ? " border-l border-page-bg hover:border-l hover:border-accent" : "border-l"}`}
-            >
+        <button type="button" onClick={onClick} aria-pressed={ativo}
+            className={`min-h-11 w-full rounded-sm border px-3 py-3 text-xs font-bold transition-colors hover:border-accent ${ativo ? "border-accent bg-accent text-page-bg" : "border-grid-line text-text-muted"}`}>
             {empresa}
         </button>
     )

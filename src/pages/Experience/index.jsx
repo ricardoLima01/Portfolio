@@ -3,9 +3,6 @@ import ExperiencesInfo  from "../../components/ui/ExperiencesInfo"
 import { useState } from "react"
 
 export default function Experience() {
-
-    const [experienciaAtiva, setExperienciaAtiva] = useState("ajeitai")
-    
     const trajetorias = [
         {
             id: "ajeitai",
@@ -44,26 +41,26 @@ export default function Experience() {
             ]
         }
     ]
+
+    const [experienciaAtiva, setExperienciaAtiva] = useState("ajeitai")
     
     const experienciaSelecionada = trajetorias.find((trajetoria) => {
         return trajetoria.id === experienciaAtiva
     })
 
     return (
-        <div id="experiência" className=" border-y border-grid-line py-30 scroll-mt-20 ">
-            <div className="flex pl-96 gap-30">
+        <section id="experiência" className="scroll-mt-24 border-y border-grid-line py-16 md:py-28">
+            <div className="mx-auto grid max-w-6xl grid-cols-1 gap-8 px-5 sm:px-8 lg:grid-cols-[150px_minmax(0,1fr)] lg:gap-10">
                 <h2 className="text-accent font-secondary font-bold text-sm">02 - EXPERIÊNCIAS</h2>
-                <div className="flex flex-col">
-                    <h3 className="font-primary text-6xl font-black text-text">Trajetória<br /><strong className="text-accent font-black italic">profissional.</strong></h3>
-                    <div className="flex gap-1"> 
-                        {trajetorias.map((trajetoria, index) => (
+                <div className="flex min-w-0 flex-col">
+                    <h3 className="font-primary text-3xl font-black leading-tight text-text sm:text-5xl md:text-6xl">Trajetória<br /><strong className="text-accent font-black italic">profissional.</strong></h3>
+                    <div className="my-7 grid grid-cols-1 gap-2 sm:grid-cols-3 md:my-10"> 
+                        {trajetorias.map((trajetoria) => (
                             <ExperiencesButtons
                                 key={trajetoria.id}
                                 empresa={trajetoria.empresa}
                                 onClick={() => setExperienciaAtiva(trajetoria.id)}
                                 ativo={experienciaAtiva === trajetoria.id}
-                                indice ={index}
-                                trajetorias = {trajetorias}
                             />
                         ))}
                     </div>
@@ -79,6 +76,6 @@ export default function Experience() {
                     </div>
                 </div>
             </div>
-        </div>
+        </section>
     )
 }

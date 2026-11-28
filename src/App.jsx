@@ -3,6 +3,8 @@ import Home from "./pages/Home"
 import About from "./pages/About"
 import Experience from "./pages/Experience"
 import Projetos from "./pages/Projetos"
+import Skills from "./pages/Skills"
+import Contact from "./pages/Contact"
 
 import Sidebar from "./components/layout/Sidebar"
 
@@ -15,6 +17,8 @@ function App() {
       <About />
       <Experience />
       <Projetos />
+      <Skills />
+      <Contact />
       <Sidebar />
     </div>
   )

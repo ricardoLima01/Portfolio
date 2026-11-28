@@ -43,13 +43,24 @@
 
 html {
   overflow-x: hidden;
-  scrollbar-color: var(--color-accent) #2a2a2a
+  scroll-behavior: smooth;
+  scrollbar-color: var(--color-accent) #2a2a2a;
 }
 
 body {
   min-height: 100vh;
-  min-width: 100vw;
+  min-width: 0;
   background-color: var(--color-page-bg);
   color: var(--color-text-soft);
   font-family: var(--font-secondary);
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; }
 }
