@@ -76,7 +76,6 @@ const projetos = [
     },
 ]
 
-// Quantidade de projetos exibidos por página
 function quantidadePorTela() {
     if (window.matchMedia("(min-width: 1024px)").matches) return 6
     if (window.matchMedia("(min-width: 640px)").matches) return 4
@@ -89,7 +88,6 @@ function observarTela(callback) {
     return () => consultas.forEach((consulta) => consulta.removeEventListener("change", callback))
 }
 
-// Nomes apresentados nos filtros
 const nomesCategorias = {
     "BACK-END": "Back-end",
     "FULL-STACK": "Full-stack",
@@ -99,62 +97,14 @@ const nomesCategorias = {
     "FRONT-END": "Front-end",
 }
 
-// Identidade visual de cada categoria
-const estilosCategoria = {
-    "BACK-END": {
-        texto: "text-sky-400",
-        borda: "border-sky-500/20",
-        fundo: "bg-[#141920]",
-        faixa: "bg-sky-500",
-        hover: "hover:border-sky-500/60",
-    },
-    "FERRAMENTAS": {
-        texto: "text-amber-400",
-        borda: "border-amber-500/20",
-        fundo: "bg-[#1c1913]",
-        faixa: "bg-amber-500",
-        hover: "hover:border-amber-500/60",
-    },
-    "FULL-STACK": {
-        texto: "text-emerald-400",
-        borda: "border-emerald-500/20",
-        fundo: "bg-[#141c18]",
-        faixa: "bg-emerald-500",
-        hover: "hover:border-emerald-500/60",
-    },
-    "PRODUTO": {
-        texto: "text-orange-400",
-        borda: "border-orange-500/20",
-        fundo: "bg-[#201913]",
-        faixa: "bg-orange-500",
-        hover: "hover:border-orange-500/60",
-    },
-    "ACADÊMICO": {
-        texto: "text-violet-400",
-        borda: "border-violet-500/20",
-        fundo: "bg-[#1b1721]",
-        faixa: "bg-violet-500",
-        hover: "hover:border-violet-500/60",
-    },
-    "FRONT-END": {
-        texto: "text-pink-400",
-        borda: "border-pink-500/20",
-        fundo: "bg-[#20171d]",
-        faixa: "bg-pink-500",
-        hover: "hover:border-pink-500/60",
-    },
-}
-
-// Estilo utilizado caso uma nova categoria seja cadastrada
 const estiloPadrao = {
-    texto: "text-accent",
-    borda: "border-grid-line",
-    fundo: "bg-card-bg-soft",
-    faixa: "bg-accent",
-    hover: "hover:border-accent",
+    texto: "text-amber-400",
+    borda: "border-amber-500/20",
+    fundo: "bg-[#1c1913]",
+    faixa: "bg-amber-500",
+    hover: "hover:border-amber-500/60",
 }
 
-// Identifica automaticamente as categorias dos projetos
 const categoriasDisponiveis = [
     ...new Set(projetos.map((projeto) => projeto.categoria)),
 ]
@@ -174,7 +124,6 @@ export default function Projetos() {
     const [primeiroProjeto, setPrimeiroProjeto] = useState(0)
     const projetosPorPagina = useSyncExternalStore(observarTela, quantidadePorTela, () => 6)
 
-    // Filtra os projetos pela categoria selecionada
     const projetosFiltrados =
         categoriaAtiva === "Todos"
             ? projetos
@@ -182,14 +131,12 @@ export default function Projetos() {
                 (projeto) => projeto.categoria === categoriaAtiva
             )
 
-    // Calcula a quantidade de páginas
     const totalPaginas = Math.ceil(
         projetosFiltrados.length / projetosPorPagina
     )
 
     const paginaAtual = Math.min(Math.floor(primeiroProjeto / projetosPorPagina), Math.max(0, totalPaginas - 1))
 
-    // Seleciona os projetos da página atual
     const projetosVisiveis = projetosFiltrados.slice(
         paginaAtual * projetosPorPagina,
         (paginaAtual + 1) * projetosPorPagina
@@ -215,14 +162,11 @@ export default function Projetos() {
         >
             <div className="mx-auto grid max-w-6xl grid-cols-1 gap-8 px-5 sm:px-8 lg:grid-cols-[150px_minmax(0,1fr)] lg:gap-10">
 
-                {/* Identificação da seção */}
                 <h2 className="pt-2 text-sm font-bold tracking-widest text-accent">
                     03 — PROJETOS
                 </h2>
 
                 <div className="min-w-0">
-
-                    {/* Cabeçalho */}
                     <div className="mb-10 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
                         <h3 className="font-primary text-3xl font-black leading-tight text-text sm:text-5xl md:text-6xl">
                             O que já
@@ -238,7 +182,6 @@ export default function Projetos() {
                         </p>
                     </div>
 
-                    {/* Filtros de categorias */}
                     <div className="mb-8 flex flex-wrap gap-2">
                         {categorias.map((categoria) => (
                             <button
@@ -257,13 +200,9 @@ export default function Projetos() {
                         ))}
                     </div>
 
-                    {/* Grade de projetos */}
                     <div className="grid grid-cols-1 gap-4 sm:gap-5 sm:grid-cols-2 lg:grid-cols-3">
                         {projetosVisiveis.map((projeto) => {
-
-                            const estilo =
-                                estilosCategoria[projeto.categoria] ||
-                                estiloPadrao
+                            const estilo = estiloPadrao
 
                             return (
                                 <article
@@ -281,13 +220,9 @@ export default function Projetos() {
                                         ${estilo.hover}
                                     `}
                                 >
-
-                                    {/* Faixa superior */}
                                     <div
                                         className={`absolute left-0 top-0 h-[3px] w-full ${estilo.faixa}`}
                                     />
-
-                                    {/* Categoria e status */}
                                     <div className="mb-5 flex flex-wrap items-center justify-between gap-2">
 
                                         <span
@@ -308,17 +243,14 @@ export default function Projetos() {
 
                                     </div>
 
-                                    {/* Nome do projeto */}
                                     <h4 className="mb-3 text-lg font-bold leading-snug text-text">
                                         {projeto.nome}
                                     </h4>
 
-                                    {/* Descrição */}
                                     <p className="mb-6 text-sm leading-relaxed text-text-muted">
                                         {projeto.descricao}
                                     </p>
 
-                                    {/* Tecnologias utilizadas */}
                                     <ul className="mt-auto flex flex-wrap gap-1.5">
                                         {projeto.tecnologias.map((tecnologia) => (
                                             <li
@@ -330,7 +262,6 @@ export default function Projetos() {
                                         ))}
                                     </ul>
 
-                                    {/* Link do GitHub */}
                                     <div className="mt-6 border-t border-white/10 pt-4">
                                         {projeto.githubUrl ? (
                                             <a
@@ -375,11 +306,9 @@ export default function Projetos() {
                         })}
                     </div>
 
-                    {/* Navegação do carrossel */}
                     {totalPaginas > 1 && (
                         <div className="mt-9 flex items-center justify-center gap-3 sm:gap-5">
 
-                            {/* Seta anterior */}
                             <button
                                 type="button"
                                 onClick={paginaAnterior}
@@ -403,7 +332,6 @@ export default function Projetos() {
                                 </svg>
                             </button>
 
-                            {/* Indicadores de página */}
                             <div className="flex flex-wrap items-center justify-center gap-1">
                                 {Array.from(
                                     { length: totalPaginas },
@@ -432,7 +360,6 @@ export default function Projetos() {
                                 )}
                             </div>
 
-                            {/* Próxima página */}
                             <button
                                 type="button"
                                 onClick={proximaPagina}
@@ -459,7 +386,6 @@ export default function Projetos() {
                         </div>
                     )}
 
-                    {/* Rodapé da seção */}
                     <div className="mt-10 flex flex-col gap-4 border-t border-grid-line pt-8 sm:flex-row sm:items-center sm:justify-between">
 
                         <p className="text-sm text-text-muted">
