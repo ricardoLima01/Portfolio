@@ -13,12 +13,21 @@ const projetos = [
     },
     {
         id: "portas-abertas",
-        categoria: "BACK-END",
+        categoria: "FULL-STACK",
         status: "Concluído",
         nome: "Plataforma Portas Abertas",
         descricao: "Desenvolvimento colaborativo de uma API REST para centralizar informações sobre instituições e serviços de atendimento a pessoas neurodivergentes e pessoas com deficiência.",
-        tecnologias: ["Node.js", "TypeScript", "Express", "PostgreSQL", "TypeORM", "Docker", "JWT"],
+        tecnologias: ["Node.js", "React", "TypeScript", "Express", "PostgreSQL", "TypeORM", "Docker", "JWT"],
         githubUrl: "https://github.com/pauloandre7/portas-abertas-platform",
+    },
+    {
+        id: "bloco-bot",
+        categoria: "FULL-STACK",
+        status: "Concluído",
+        nome: "BlocoBot",
+        descricao: "BlocoBot é uma aplicação web educativa de programação em blocos, com controle de robô virtual, comandos de movimento, repetição, condições, tradução automática para Portugol e acesso via Google.",
+        tecnologias: ["Node.js", "React", "TypeScript", "Express", "Docker", "PostgreSQL", "Google OAuth 2.0"],
+        githubUrl: "https://github.com/mariaferleal/Projeto-oficina2",
     },
     {
         id: "bookhub-api",
