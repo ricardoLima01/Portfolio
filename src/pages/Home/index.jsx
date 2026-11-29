@@ -6,7 +6,7 @@ import map from "../../assets/map-pin.svg"
 
 export default function Home() {
     return (
-        <section id="home" className="relative min-h-[100svh] scroll-mt-24 overflow-hidden px-5 pb-20 pt-28 sm:px-8 md:pb-24 md:pt-40">
+        <section id="home" className="relative min-h-[100svh] scroll-mt-24 overflow-hidden px-5 pb-20 pt-28 sm:px-8 md:pb-24 md:pt-30">
             <GridBackground />
             <div className="relative z-10 mx-auto max-w-6xl">
 
@@ -21,11 +21,9 @@ export default function Home() {
                 </h1>
             </div>
 
-            <div className="flex max-w-2xl flex-col gap-4 sm:gap-5">
+            <div className="flex max-w-3/4 flex-col gap-4 sm:gap-5">
                 <span className="text-sm">Engenharia de Software · UTFPR · 2023–2027</span>
-                <p className="text-base leading-relaxed sm:text-lg">Estudante de Engenharia de Software com foco em <strong className="font-medium text-text">desenvolvimento full-stack</strong>.
-                    Experiência com Node.js, React, Go, APIs REST e bancos de dados relacionais e NoSQL.
-                    Buscando aplicar conhecimentos em projetos reais.
+                <p className="text-base leading-relaxed sm:text-lg">Estudante de Engenharia de Software com foco em desenvolvimento <strong className="font-medium text-text">back-end e full-stack</strong>. Experiência na construção de APIs REST, integração com bancos de dados e desenvolvimento de aplicações. Busco aplicar conhecimentos em projetos reais.
                 </p>
             </div>
 

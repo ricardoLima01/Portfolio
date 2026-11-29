@@ -3,13 +3,13 @@ const competencias = [
         id: "back-end",
         simbolo: "⬡",
         titulo: "BACK-END",
-        tecnologias: ["Node.js", "Golang", "Express", "C"],
+        tecnologias: ["Node.js", "TypeScript", "Express", "Golang", "Prisma", "TypeORM", "JWT", "bcrypt"],
     },
     {
         id: "front-end",
         simbolo: "◇",
         titulo: "FRONT-END",
-        tecnologias: ["HTML", "CSS", "JavaScript"],
+        tecnologias: ["React", "TypeScript", "HTML", "CSS", "Tailwind CSS", "Vite"],
     },
     {
         id: "banco-de-dados",
@@ -21,13 +21,13 @@ const competencias = [
         id: "ferramentas",
         simbolo: "◉",
         titulo: "FERRAMENTAS",
-        tecnologias: ["Git", "GitHub"],
+        tecnologias: ["Git", "GitHub", "Docker", "Docker Compose", "Postman"],
     },
     {
         id: "conceitos",
         simbolo: "◇",
         titulo: "CONCEITOS",
-        tecnologias: ["APIs REST", "POO", "Estrutura de Dados"],
+        tecnologias: ["APIs REST", "POO", "MVC", "SOLID", "Estrutura de Dados"],
     },
     {
         id: "formacao",
